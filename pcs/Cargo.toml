@@ -1,0 +1,41 @@
+[package]
+name = "whir-pcs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+description = "WHIR multilinear polynomial commitment scheme"
+readme = "../README.md"
+categories = ["cryptography"]
+
+[lib]
+name = "whir"
+path = "src/lib.rs"
+
+[dependencies]
+whir-verify = { version = "0.1.0", path = "../verify" }
+blake3 = { version = "=1.8.5", default-features = false }
+# Plonky3 (inherited from workspace)
+p3-field.workspace       = true
+p3-matrix.workspace      = true
+p3-util.workspace        = true
+p3-maybe-rayon.workspace = true
+
+# Third-party
+itertools  = "0.13"
+num-bigint = { version = "0.4.3", default-features = false }
+num-traits = "0.2"
+rand       = "0.8"
+rayon      = "1.10"
+serde      = { version = "1.0", default-features = false }
+thiserror  = "1.0"
+tracing    = "0.1"
+
+[dev-dependencies]
+bincode            = "1.3"
+rand_xoshiro       = "0.6"
+
+[features]
+avx512 = []
+profile = []
