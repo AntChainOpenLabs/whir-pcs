@@ -1,0 +1,26 @@
+[workspace]
+members = ["pcs", "verify"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AntChainOpenLabs/whir-pcs"
+keywords = ["SNARK", "polynomial-commitment-scheme", "proof-system"]
+
+# Plonky3 packages pinned to the same crates.io release as zkDTVM.
+[workspace.dependencies]
+p3-field       = { package = "dt-p3-field", version = "=0.8.0" }
+p3-matrix      = { package = "dt-p3-matrix", version = "=0.8.0" }
+p3-util        = { package = "dt-p3-util", version = "=0.8.0" }
+p3-maybe-rayon = { package = "dt-p3-maybe-rayon", version = "=0.8.0", features = ["parallel"] }
+
+[profile.test]
+opt-level = 3
+lto = "off"
+
+[profile.release]
+debug = 0
+codegen-units = 16
+lto = "thin"
